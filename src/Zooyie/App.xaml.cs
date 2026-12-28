@@ -15,7 +15,7 @@ namespace Zooyie;
 /// (or playlist), and starts the background services: Auto Life Mode,
 /// the ticker, dynamic transparency, the screensaver watcher, widgets.
 /// </summary>
-public partial class App : Application
+public partial class App : System.Windows.Application
 {
     private Mutex? _singleInstanceMutex;
     private TrayIconService? _tray;
