@@ -1,0 +1,37 @@
+name: Build Zooyie
+
+# Push the contents of this folder as the root of a GitHub repo.
+# Every push to main (or a manual run) builds the app on a Windows
+# runner and uploads Zooyie.exe as an artifact.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore
+        run: dotnet restore Zooyie.sln
+
+      - name: Build (Release)
+        run: dotnet build Zooyie.sln -c Release --no-restore
+
+      - name: Publish single-file EXE
+        run: dotnet publish src/Zooyie/Zooyie.csproj -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -o publish
+
+      - name: Upload Zooyie.exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: Zooyie
+          path: publish/Zooyie.exe
