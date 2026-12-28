@@ -49,7 +49,7 @@ public partial class App : System.Windows.Application
         DispatcherUnhandledException += (_, e2) =>
         {
             CrashLog.Log(e2.Exception, "Dispatcher exception");
-            MessageBox.Show(
+            System.Windows.MessageBox.Show(
                 $"Zooyie hit a problem:\n{e2.Exception.GetType().Name}: {e2.Exception.Message}\n\nThe full error was saved to crash.log next to Zooyie.exe.",
                 "Zooyie", MessageBoxButton.OK, MessageBoxImage.Error);
             e2.Handled = true;
@@ -158,7 +158,7 @@ public partial class App : System.Windows.Application
         catch (Exception ex)
         {
             CrashLog.Log(ex, "OnStartup");
-            MessageBox.Show(
+            System.Windows.MessageBox.Show(
                 $"Zooyie could not start:\n{ex.GetType().Name}: {ex.Message}\n\nThe full error was saved to crash.log next to Zooyie.exe.",
                 "Zooyie", MessageBoxButton.OK, MessageBoxImage.Error);
             Shutdown();
