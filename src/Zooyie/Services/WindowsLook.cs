@@ -58,16 +58,26 @@ public static class WindowsLook
     /// </summary>
     public static void SetAccentColor(string hex)
     {
-        uint abgr = HexToAbgr(hex);
-        using var dwm = Registry.CurrentUser.CreateSubKey(@"SOFTWARE\Microsoft\Windows\DWM");
-        dwm?.SetValue("AccentColor", abgr, RegistryValueKind.DWord);
-        dwm?.SetValue("ColorPrevalence", 1, RegistryValueKind.DWord);
+        try
+        {
+            uint abgr = HexToAbgr(hex);
+            using var dwm = Registry.CurrentUser.CreateSubKey(@"SOFTWARE\Microsoft\Windows\DWM");
+            // DWord needs an int: the accent DWORD is always >= 0xFF000000,
+            // so a uint overflows int and SetValue throws. unchecked keeps
+            // the exact 32 bits Windows reads.
+            dwm?.SetValue("AccentColor", unchecked((int)abgr), RegistryValueKind.DWord);
+            dwm?.SetValue("ColorPrevalence", 1, RegistryValueKind.DWord);
 
-        using var personalize = Registry.CurrentUser.CreateSubKey(
-            @"SOFTWARE\Microsoft\Windows\CurrentVersion\Themes\Personalize");
-        personalize?.SetValue("ColorPrevalence", 1, RegistryValueKind.DWord);
+            using var personalize = Registry.CurrentUser.CreateSubKey(
+                @"SOFTWARE\Microsoft\Windows\CurrentVersion\Themes\Personalize");
+            personalize?.SetValue("ColorPrevalence", 1, RegistryValueKind.DWord);
 
-        BroadcastSettingChange();
+            BroadcastSettingChange();
+        }
+        catch
+        {
+            // Accent colour is cosmetic; never kill the app over it.
+        }
     }
 
     /// <summary>Turns Windows transparency effects on or off.</summary>
