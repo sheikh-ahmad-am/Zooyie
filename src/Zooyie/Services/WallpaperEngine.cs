@@ -1,5 +1,6 @@
 using System.IO;
 using System.Runtime.InteropServices;
+using System.Threading;
 using System.Windows;
 using System.Windows.Interop;
 using System.Windows.Threading;
@@ -525,6 +526,8 @@ public sealed class WallpaperEngine
     /// Finds the WorkerW that sits behind the desktop icons:
     /// ask Progman to spawn one (0x052C), then take the WorkerW that comes
     /// right after the window holding SHELLDLL_DefView (the icons).
+    /// Explorer spawns that second WorkerW asynchronously, so one look right
+    /// after the message is not enough — retry for ~2 seconds before giving up.
     /// </summary>
     private static IntPtr FindWallpaperWorkerW()
     {
@@ -534,23 +537,33 @@ public sealed class WallpaperEngine
             return IntPtr.Zero;
         }
 
-        SendMessageTimeout(progman, WM_SPAWN_WORKERW, IntPtr.Zero, IntPtr.Zero,
-            SMTO_NORMAL, 1000, out _);
-
-        IntPtr found = IntPtr.Zero;
-        EnumWindows((hWnd, lParam) =>
+        for (int attempt = 0; attempt < 8; attempt++)
         {
-            IntPtr shellView = FindWindowEx(hWnd, IntPtr.Zero, "SHELLDLL_DefView", null);
-            if (shellView != IntPtr.Zero)
+            SendMessageTimeout(progman, WM_SPAWN_WORKERW, IntPtr.Zero, IntPtr.Zero,
+                SMTO_NORMAL, 1000, out _);
+
+            IntPtr found = IntPtr.Zero;
+            EnumWindows((hWnd, lParam) =>
             {
-                found = FindWindowEx(IntPtr.Zero, hWnd, "WorkerW", null);
-                return false; // stop enumerating
+                IntPtr shellView = FindWindowEx(hWnd, IntPtr.Zero, "SHELLDLL_DefView", null);
+                if (shellView != IntPtr.Zero)
+                {
+                    found = FindWindowEx(IntPtr.Zero, hWnd, "WorkerW", null);
+                    return false; // stop enumerating
+                }
+
+                return true;
+            }, IntPtr.Zero);
+
+            if (found != IntPtr.Zero)
+            {
+                return found;
             }
 
-            return true;
-        }, IntPtr.Zero);
+            Thread.Sleep(250);
+        }
 
-        return found;
+        return IntPtr.Zero;
     }
 
     private delegate bool EnumWindowsProc(IntPtr hWnd, IntPtr lParam);
