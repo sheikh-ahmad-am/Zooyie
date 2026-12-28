@@ -117,7 +117,7 @@
                 <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,18,0,0">
                     <StackPanel>
                         <TextBlock Style="{StaticResource ZooyieLabel}" Text="WALLPAPER" />
-                        <TextBox Text="{Binding LiveFilePath}" IsReadOnly="True" Margin="0,0,0,8" />
+                        <TextBox Text="{Binding LiveFilePath, Mode=OneWay}" IsReadOnly="True" Margin="0,0,0,8" />
                         <TextBlock Text="{Binding LiveKindLabel}" FontSize="12" Foreground="{StaticResource ZooyieSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,14" />
                         <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
                             <Button Content="Choose file…" Style="{StaticResource ZooyieMutedLinkButton}" Command="{Binding ChooseLiveWallpaperFileCommand}" />
