@@ -70,7 +70,7 @@ public partial class MainWindow : Window
         base.OnStateChanged(e);
 
         // E6: minimise-to-tray — hide instead of sitting on the taskbar.
-        if (WindowState == WindowState.Minimized && _viewModel.MinimizeToTray && !((App)Application.Current).IsQuitting)
+        if (WindowState == WindowState.Minimized && _viewModel.MinimizeToTray && !((App)System.Windows.Application.Current).IsQuitting)
         {
             Hide();
         }
@@ -78,7 +78,7 @@ public partial class MainWindow : Window
 
     protected override void OnClosing(CancelEventArgs e)
     {
-        if (!((App)Application.Current).IsQuitting)
+        if (!((App)System.Windows.Application.Current).IsQuitting)
         {
             // Hide to tray instead of closing.
             e.Cancel = true;
