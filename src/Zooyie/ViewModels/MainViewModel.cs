@@ -147,7 +147,7 @@ public class MainViewModel : INotifyPropertyChanged
         SetLifeModeCommand = new RelayCommand(p => SetLifeMode(p as string));
         RefreshTickerCommand = new RelayCommand(_ => RefreshTicker());
         OpenControlCentreCommand = new RelayCommand(_ => RequestShowMainWindow?.Invoke());
-        QuitCommand = new RelayCommand(_ => ((App)Application.Current).Quit());
+        QuitCommand = new RelayCommand(_ => ((App)System.Windows.Application.Current).Quit());
 
         PrevThemeCommand = new RelayCommand(_ => StepTheme(-1));
         NextThemeCommand = new RelayCommand(_ => StepTheme(1));
