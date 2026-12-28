@@ -1,0 +1,14 @@
+## Build results
+bin/
+obj/
+out/
+
+## .NET
+*.user
+*.suo
+.vs/
+*.userosscache
+*.sln.docstates
+
+## Publish
+publish/
