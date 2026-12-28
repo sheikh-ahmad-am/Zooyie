@@ -57,13 +57,18 @@ public partial class App : System.Windows.Application
 
         try
         {
-            _singleInstanceMutex = new Mutex(true, "Zooyie-Single-Instance-Mutex", out bool createdNew);
+            var singleInstanceMutex = new Mutex(true, "Zooyie-Single-Instance-Mutex", out bool createdNew);
             if (!createdNew)
             {
                 // Another Zooyie is already running. Just quit quietly.
+                // Do NOT keep the mutex: this instance never owned it, and
+                // OnExit's ReleaseMutex would throw "called from an
+                // unsynchronized block of code" on a mutex it doesn't own.
                 Shutdown();
                 return;
             }
+
+            _singleInstanceMutex = singleInstanceMutex;
 
             var settings = SettingsStore.Load();
             var liveSettings = LiveWallpaperSettingsStore.Load();
