@@ -1,0 +1,22 @@
+<Window x:Class="Zooyie.WallpaperWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Zooyie Live Wallpaper"
+        WindowStyle="None" AllowsTransparency="False" Background="Black"
+        Topmost="False" ShowInTaskbar="False" ResizeMode="NoResize"
+        ShowActivated="False">
+    <!--
+        The playback surface. The engine re-parents this window to the
+        desktop WorkerW (behind the icons) and sizes it to the virtual
+        screen. Both players stay visible; only the active one has content.
+        (A collapsed MediaElement does not render, so never collapse it.)
+    -->
+    <Grid>
+        <MediaElement x:Name="VideoPlayer"
+                      LoadedBehavior="Manual" UnloadedBehavior="Manual"
+                      Stretch="UniformToFill" IsMuted="True"
+                      MediaEnded="VideoPlayer_MediaEnded"
+                      MediaFailed="VideoPlayer_MediaFailed" />
+        <Image x:Name="GifImage" Stretch="UniformToFill" />
+    </Grid>
+</Window>

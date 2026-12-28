@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationIcon>Assets\zooyie.ico</ApplicationIcon>
+    <AssemblyName>Zooyie</AssemblyName>
+    <RootNamespace>Zooyie</RootNamespace>
+    <Version>1.0.0</Version>
+    <Authors>Md Ahmad</Authors>
+    <Description>Zooyie - your own Windows customization app in one EXE: visual themes, live wallpaper, window modifier, floating Zoya, live ticker, Auto Life Mode, and a mods shelf.</Description>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\zooyie-logo.jpg" />
+    <Resource Include="Assets\zooyie.ico" />
+    <Content Include="Data\ticker-feed.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\Mods\*.wh.cpp">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+</Project>

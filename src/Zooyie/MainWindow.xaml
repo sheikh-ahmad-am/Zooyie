@@ -1,0 +1,329 @@
+<Window x:Class="Zooyie.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Zooyie - Control Centre"
+        Width="840" Height="720"
+        MinWidth="680" MinHeight="560"
+        Icon="Assets/zooyie.ico"
+        Background="{StaticResource ZooyieBackgroundBrush}"
+        Foreground="{StaticResource ZooyieTextBrush}">
+    <Grid Margin="26,22,26,18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Header: logo + Zooyie, big and light -->
+        <Grid Grid.Row="0" Margin="0,0,0,26">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Ellipse Width="48" Height="48">
+                <Ellipse.Fill>
+                    <ImageBrush ImageSource="Assets/zooyie-logo.jpg" Stretch="UniformToFill" />
+                </Ellipse.Fill>
+            </Ellipse>
+            <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center">
+                <TextBlock Text="Zooyie" FontSize="30" FontWeight="Light" />
+                <TextBlock Text="your Windows, beautifully simple" FontSize="11" Foreground="{StaticResource ZooyieMutedBrush}" Margin="0,2,0,0" />
+            </StackPanel>
+            <TextBlock Grid.Column="2" Text="V1.0 · MINIMAL" FontSize="11" Foreground="{StaticResource ZooyieMutedBrush}" VerticalAlignment="Center" />
+        </Grid>
+
+        <!-- Minimal text navigation -->
+        <TabControl Grid.Row="1" Background="Transparent" BorderThickness="0" Padding="0" FontSize="13"
+                    ItemContainerStyle="{StaticResource ZooyieNavTabItem}">
+
+            <!-- 1. Visual / Themes — one theme at a time -->
+            <TabItem Header="Visual">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,18,0,0">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource ZooyieLabel}" Text="{Binding ThemePositionText, StringFormat=THEME · {0}}" />
+                        <TextBlock Style="{StaticResource ZooyieSectionTitle}" Text="{Binding SelectedTheme.Name}" />
+                        <TextBlock Text="{Binding SelectedTheme.Description}" FontSize="13" Foreground="{StaticResource ZooyieSecondaryBrush}" TextWrapping="Wrap" Margin="0,6,0,18" />
+
+                        <!-- Large preview -->
+                        <Border BorderBrush="{StaticResource ZooyieHairlineBrush}" BorderThickness="1" CornerRadius="12" Height="110" Margin="0,0,0,18" ClipToBounds="True">
+                            <Grid>
+                                <Grid.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                        <GradientStop Color="#1B1726" Offset="0" />
+                                        <GradientStop Color="#0E0C14" Offset="1" />
+                                    </LinearGradientBrush>
+                                </Grid.Background>
+                                <TextBlock Text="taskbar preview" FontSize="11" Foreground="{StaticResource ZooyieMutedBrush}" Margin="14,12,0,0" />
+                                <Border VerticalAlignment="Bottom" Height="34" Background="{StaticResource ZooyieAccentBrush}" Opacity="{Binding PreviewTaskbarOpacity}">
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <Ellipse Width="16" Height="16" Fill="#EDEAF4" Opacity="0.8" Margin="0,0,16,0" />
+                                        <Ellipse Width="16" Height="16" Fill="#EDEAF4" Opacity="0.35" Margin="0,0,16,0" />
+                                        <Ellipse Width="16" Height="16" Fill="#EDEAF4" Opacity="0.2" />
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </Border>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,26">
+                            <Button Content="‹" Style="{StaticResource ZooyieMutedLinkButton}" FontSize="18" Margin="0,0,18,0" Command="{Binding PrevThemeCommand}" />
+                            <Button Content="›" Style="{StaticResource ZooyieMutedLinkButton}" FontSize="18" Margin="0,0,18,0" Command="{Binding NextThemeCommand}" />
+                            <Button Content="Apply this theme →" Style="{StaticResource ZooyieLinkButton}" Command="{Binding ApplyThemeCommand}" CommandParameter="{Binding SelectedTheme}" />
+                            <TextBlock Text="{Binding ThemeDotsText}" Foreground="{StaticResource ZooyieMutedBrush}" FontSize="11" VerticalAlignment="Center" Margin="18,0,0,0" />
+                        </StackPanel>
+
+                        <TextBlock Style="{StaticResource ZooyieLabel}" Text="LOOK" />
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <TextBlock Text="Accent" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{StaticResource ZooyieSecondaryBrush}" />
+                            <TextBox Text="{Binding AccentColorHex, UpdateSourceTrigger=PropertyChanged}" Width="100" />
+                            <Button Content="Apply accent →" Style="{StaticResource ZooyieLinkButton}" Margin="12,0,0,0" Command="{Binding ApplyAccentCommand}" />
+                            <Button Content="Use theme accent" Style="{StaticResource ZooyieMutedLinkButton}" Margin="12,0,0,0" Command="{Binding ClearAccentOverrideCommand}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <TextBlock Text="Transparency" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{StaticResource ZooyieSecondaryBrush}" />
+                            <Slider Value="{Binding TransparencyLevel}" Minimum="0" Maximum="100" Width="160" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding TransparencyLevel, StringFormat={}{0}%}" VerticalAlignment="Center" Margin="8,0,0,0" Foreground="{StaticResource ZooyieSecondaryBrush}" />
+                            <Button Content="Apply →" Style="{StaticResource ZooyieLinkButton}" Margin="12,0,0,0" Command="{Binding ApplyTransparencyCommand}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <TextBlock Text="Taskbar buttons" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{StaticResource ZooyieSecondaryBrush}" />
+                            <ComboBox SelectedValue="{Binding TaskbarAlignment, Mode=TwoWay}" SelectedValuePath="Content" Width="120">
+                                <ComboBoxItem Content="center" />
+                                <ComboBoxItem Content="left" />
+                            </ComboBox>
+                            <Button Content="Wallpaper for this theme…" Style="{StaticResource ZooyieMutedLinkButton}" Margin="12,0,0,0" Command="{Binding BrowseWallpaperCommand}" />
+                        </StackPanel>
+                        <Button Content="Restore Windows default taskbar" Style="{StaticResource ZooyieMutedLinkButton}" HorizontalAlignment="Left" Command="{Binding RestoreDefaultTaskbarCommand}" />
+
+                        <TextBlock Style="{StaticResource ZooyieLabel}" Text="DYNAMIC" Margin="0,26,0,14" />
+                        <CheckBox Content="Dynamic transparency — opaque over maximised windows, clear on the desktop" IsChecked="{Binding DynamicTransparencyEnabled}" />
+
+                        <TextBlock Style="{StaticResource ZooyieLabel}" Text="DESKTOP" Margin="0,26,0,14" />
+                        <CheckBox Content="Hide desktop icons" IsChecked="{Binding DesktopIconsHidden}" />
+                        <Button Content="Peek at the desktop →" Style="{StaticResource ZooyieMutedLinkButton}" Margin="0,4,0,0" HorizontalAlignment="Left" Command="{Binding PeekDesktopCommand}" />
+
+                        <TextBlock Style="{StaticResource ZooyieLabel}" Text="THEMES" Margin="0,26,0,14" />
+                        <StackPanel Orientation="Horizontal">
+                            <Button Content="Export this theme →" Style="{StaticResource ZooyieLinkButton}" Command="{Binding ExportThemeCommand}" />
+                            <Button Content="Import theme…" Style="{StaticResource ZooyieMutedLinkButton}" Margin="18,0,0,0" Command="{Binding ImportThemeCommand}" />
+                            <Button Content="Open themes folder" Style="{StaticResource ZooyieMutedLinkButton}" Margin="18,0,0,0" Command="{Binding OpenThemesFolderCommand}" />
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- 2. Live Wallpaper -->
+            <TabItem Header="Live Wallpaper">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,18,0,0">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource ZooyieLabel}" Text="WALLPAPER" />
+                        <TextBox Text="{Binding LiveFilePath}" IsReadOnly="True" Margin="0,0,0,8" />
+                        <TextBlock Text="{Binding LiveKindLabel}" FontSize="12" Foreground="{StaticResource ZooyieSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,14" />
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                            <Button Content="Choose file…" Style="{StaticResource ZooyieMutedLinkButton}" Command="{Binding ChooseLiveWallpaperFileCommand}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                            <Button Content="Set as live wallpaper →" Style="{StaticResource ZooyieLinkButton}" Command="{Binding SetLiveWallpaperCommand}" />
+                            <Button Content="Stop" Style="{StaticResource ZooyieMutedLinkButton}" Margin="18,0,0,0" Command="{Binding StopLiveWallpaperCommand}" />
+                            <Button Content="{Binding LivePauseButtonText}" Style="{StaticResource ZooyieMutedLinkButton}" Margin="18,0,0,0" Command="{Binding ToggleLivePauseCommand}" />
+                        </StackPanel>
+                        <CheckBox Content="Run at startup" IsChecked="{Binding LiveRunAtStartup}" />
+                        <CheckBox Content="Wallpaper sound" IsChecked="{Binding WallpaperSoundEnabled}" />
+                        <TextBlock Text="{Binding LiveWallpaperStatus}" FontSize="12" Foreground="{StaticResource ZooyieSecondaryBrush}" TextWrapping="Wrap" Margin="0,8,0,0" />
+
+                        <TextBlock Style="{StaticResource ZooyieLabel}" Text="AUTO-PAUSE" Margin="0,26,0,14" />
+                        <CheckBox Content="Pause on fullscreen game or app" IsChecked="{Binding AutoPauseFullscreen}" />
+                        <CheckBox Content="Pause on battery" IsChecked="{Binding AutoPauseOnBattery}" />
+                        <CheckBox Content="Pause in a remote session" IsChecked="{Binding AutoPauseInRdp}" />
+
+                        <TextBlock Style="{StaticResource ZooyieLabel}" Text="PLAYLIST" Margin="0,26,0,14" />
+                        <ListBox ItemsSource="{Binding Playlist}" SelectedItem="{Binding SelectedPlaylistFile, Mode=TwoWay}" Height="120" />
+                        <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                            <Button Content="Add files…" Style="{StaticResource ZooyieMutedLinkButton}" Command="{Binding AddPlaylistFilesCommand}" />
+                            <Button Content="Remove" Style="{StaticResource ZooyieMutedLinkButton}" Margin="18,0,0,0" Command="{Binding RemovePlaylistFileCommand}" />
+                            <Button Content="Next →" Style="{StaticResource ZooyieLinkButton}" Margin="18,0,0,0" Command="{Binding NextPlaylistCommand}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                            <TextBlock Text="Rotate every" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{StaticResource ZooyieSecondaryBrush}" />
+                            <TextBox Text="{Binding RotationMinutes, UpdateSourceTrigger=PropertyChanged}" Width="48" />
+                            <TextBlock Text="minutes" VerticalAlignment="Center" Margin="8,0,0,0" Foreground="{StaticResource ZooyieSecondaryBrush}" />
+                            <CheckBox Content="Per-monitor wallpaper" IsChecked="{Binding PerMonitorEnabled}" Margin="18,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <Button Content="Start playlist →" Style="{StaticResource ZooyieLinkButton}" Margin="0,14,0,0" HorizontalAlignment="Left" Command="{Binding StartPlaylistCommand}" />
+
+                        <TextBlock Style="{StaticResource ZooyieLabel}" Text="SCREENSAVER" Margin="0,26,0,14" />
+                        <CheckBox Content="Show the live wallpaper full-screen after idle time" IsChecked="{Binding ScreensaverEnabled}" />
+                        <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                            <TextBlock Text="Idle minutes" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{StaticResource ZooyieSecondaryBrush}" />
+                            <TextBox Text="{Binding ScreensaverIdleMinutes, UpdateSourceTrigger=PropertyChanged}" Width="48" />
+                            <Button Content="Preview screensaver →" Style="{StaticResource ZooyieMutedLinkButton}" Margin="18,0,0,0" Command="{Binding PreviewScreensaverCommand}" />
+                        </StackPanel>
+
+                        <TextBlock Style="{StaticResource ZooyieLabel}" Text="QUALITY" Margin="0,26,0,14" />
+                        <TextBlock FontSize="12" Foreground="{StaticResource ZooyieSecondaryBrush}" TextWrapping="Wrap"
+                                   Text="GIF is a 256-colour format, so a GIF wallpaper can look flat, banded or washed out — that is the format's own limit, not a bug. Video (MP4, H.264) keeps full colour and looks far better. If a GIF looks dull, convert it to MP4 and use that instead." />
+                        <TextBlock FontSize="12" Foreground="{StaticResource ZooyieMutedBrush}" TextWrapping="Wrap" Margin="0,8,0,0"
+                                   Text="The video plays on a loop, behind your desktop icons. Closing this window hides the app to the tray — the wallpaper keeps playing." />
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- 3. Window Modifier -->
+            <TabItem Header="Window Modifier">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,18,0,0">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource ZooyieLabel}" Text="WINDOW" />
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <Button Content="Refresh list →" Style="{StaticResource ZooyieLinkButton}" Command="{Binding RefreshWindowsCommand}" />
+                            <Button Content="Restore selected window" Style="{StaticResource ZooyieMutedLinkButton}" Margin="18,0,0,0" Command="{Binding RestoreWindowCommand}" />
+                        </StackPanel>
+                        <ListBox ItemsSource="{Binding Windows}" SelectedItem="{Binding SelectedWindow, Mode=TwoWay}"
+                                 DisplayMemberPath="Display" Height="170" Margin="0,0,0,14" />
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <TextBlock Text="Opacity" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{StaticResource ZooyieSecondaryBrush}" />
+                            <Slider Value="{Binding WindowOpacity}" Minimum="30" Maximum="100" Width="160" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding WindowOpacity, StringFormat={}{0}%}" VerticalAlignment="Center" Margin="8,0,0,0" Foreground="{StaticResource ZooyieSecondaryBrush}" />
+                        </StackPanel>
+                        <CheckBox Content="Always on top" IsChecked="{Binding WindowAlwaysOnTop}" />
+                        <TextBlock FontSize="11" Foreground="{StaticResource ZooyieMutedBrush}" TextWrapping="Wrap" Margin="0,8,0,0"
+                                   Text="The slider and the toggle apply live to the selected window. Windows running as administrator (elevated) refuse the change — the status bar will say so. Restore puts the window back to fully opaque, not on top, and removes the layered style Zooyie added." />
+
+                        <TextBlock Style="{StaticResource ZooyieLabel}" Text="BACKDROP" Margin="0,26,0,14" />
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <TextBlock Text="Backdrop" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{StaticResource ZooyieSecondaryBrush}" />
+                            <ComboBox ItemsSource="{Binding BackdropOptions}" SelectedItem="{Binding SelectedBackdrop, Mode=TwoWay}" Width="140" />
+                            <TextBlock Text="Corners" VerticalAlignment="Center" Margin="18,0,8,0" Foreground="{StaticResource ZooyieSecondaryBrush}" />
+                            <ComboBox ItemsSource="{Binding CornerOptions}" SelectedItem="{Binding SelectedCorner, Mode=TwoWay}" Width="120" />
+                        </StackPanel>
+                        <TextBlock FontSize="11" Foreground="{StaticResource ZooyieMutedBrush}" TextWrapping="Wrap"
+                                   Text="Mica / Acrylic / Tabbed use the same DWM backdrop Windows 11 gives its own apps. Some apps ignore it." />
+
+                        <TextBlock Style="{StaticResource ZooyieLabel}" Text="SNAP" Margin="0,26,0,14" />
+                        <StackPanel Orientation="Horizontal">
+                            <Button Content="Snap left" Style="{StaticResource ZooyieMutedLinkButton}" Command="{Binding SnapWindowCommand}" CommandParameter="Left" />
+                            <Button Content="Snap right" Style="{StaticResource ZooyieMutedLinkButton}" Margin="18,0,0,0" Command="{Binding SnapWindowCommand}" CommandParameter="Right" />
+                            <Button Content="Maximise" Style="{StaticResource ZooyieMutedLinkButton}" Margin="18,0,0,0" Command="{Binding SnapWindowCommand}" CommandParameter="Maximise" />
+                            <Button Content="Centre" Style="{StaticResource ZooyieMutedLinkButton}" Margin="18,0,0,0" Command="{Binding SnapWindowCommand}" CommandParameter="Centre" />
+                        </StackPanel>
+                        <TextBlock FontSize="11" Foreground="{StaticResource ZooyieMutedBrush}" TextWrapping="Wrap" Margin="0,12,0,0"
+                                   Text="Hotkey: Ctrl+Alt+T toggles always-on-top for the window in front, anywhere in Windows." />
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- 4. Companion -->
+            <TabItem Header="Companion">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,18,0,0">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource ZooyieLabel}" Text="LIFE MODE" />
+                        <TextBlock Style="{StaticResource ZooyieSectionTitle}" Text="{Binding CurrentLifeMode}" Foreground="{StaticResource ZooyieAccentBrush}" />
+                        <CheckBox Content="Automatic by time" IsChecked="{Binding AutoLifeModeEnabled}" Margin="0,14,0,0" />
+                        <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                            <Button Content="Study" Style="{StaticResource ZooyieMutedLinkButton}" Command="{Binding SetLifeModeCommand}" CommandParameter="Study" />
+                            <Button Content="Chill" Style="{StaticResource ZooyieMutedLinkButton}" Margin="18,0,0,0" Command="{Binding SetLifeModeCommand}" CommandParameter="Chill" />
+                            <Button Content="Sleep" Style="{StaticResource ZooyieMutedLinkButton}" Margin="18,0,0,0" Command="{Binding SetLifeModeCommand}" CommandParameter="Sleep" />
+                            <Button Content="Back to automatic" Style="{StaticResource ZooyieMutedLinkButton}" Margin="18,0,0,0" Command="{Binding SetLifeModeCommand}" CommandParameter="" />
+                        </StackPanel>
+                        <TextBlock Text="Study 06:00–16:00 · Chill 16:00–22:00 · Sleep 22:00–06:00 — hours in %AppData%\Zooyie\settings.json." FontSize="11" Foreground="{StaticResource ZooyieMutedBrush}" Margin="0,12,0,0" TextWrapping="Wrap" />
+
+                        <ItemsControl ItemsSource="{Binding LifeModes}" Margin="0,16,0,0">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                        <TextBlock Text="{Binding Name}" Width="56" VerticalAlignment="Center" Foreground="{StaticResource ZooyieSecondaryBrush}" />
+                                        <TextBlock VerticalAlignment="Center" Foreground="{StaticResource ZooyieMutedBrush}" FontSize="11">
+                                            <Run Text="{Binding StartHour}" /><Run Text=":00–" /><Run Text="{Binding EndHour}" /><Run Text=":00" />
+                                        </TextBlock>
+                                        <TextBlock Text="taskbar" VerticalAlignment="Center" Margin="14,0,8,0" Foreground="{StaticResource ZooyieSecondaryBrush}" FontSize="12" />
+                                        <Slider Value="{Binding TransparencyLevel, Mode=TwoWay}" Minimum="0" Maximum="100" Width="120" VerticalAlignment="Center" />
+                                        <TextBlock Text="{Binding TransparencyLevel, StringFormat={}{0}%}" VerticalAlignment="Center" Margin="8,0,0,0" Foreground="{StaticResource ZooyieSecondaryBrush}" FontSize="12" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <TextBlock Style="{StaticResource ZooyieLabel}" Text="COMPANION" Margin="0,26,0,14" />
+                        <CheckBox Content="Floating Zoya companion" IsChecked="{Binding FloatingZoyaEnabled}" />
+                        <CheckBox Content="Live Ticker bar (top of screen)" IsChecked="{Binding TickerEnabled}" />
+                        <CheckBox Content="Desktop widgets — clock, weather, system, notes" IsChecked="{Binding WidgetsEnabled}" />
+                        <CheckBox Content="Minimise to tray instead of the taskbar" IsChecked="{Binding MinimizeToTray}" />
+                        <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                            <TextBlock Text="Ticker now:" VerticalAlignment="Center" Margin="0,0,6,0" Foreground="{StaticResource ZooyieSecondaryBrush}" />
+                            <TextBlock Text="{Binding TickerCurrentLine}" VerticalAlignment="Center" Foreground="{StaticResource ZooyieMutedBrush}" TextTrimming="CharacterEllipsis" MaxWidth="380" />
+                            <Button Content="Reload feed" Style="{StaticResource ZooyieMutedLinkButton}" Margin="12,0,0,0" Command="{Binding RefreshTickerCommand}" />
+                        </StackPanel>
+                        <TextBlock Text="Ticker lines come from Data\ticker-feed.json next to the EXE. Edit that file to point it at real data later." FontSize="11" Foreground="{StaticResource ZooyieMutedBrush}" Margin="0,8,0,0" TextWrapping="Wrap" />
+
+                        <Button Content="Restore all →" Style="{StaticResource ZooyieLinkButton}" Margin="0,18,0,0" HorizontalAlignment="Left" Command="{Binding RestoreAllCommand}" />
+                        <TextBlock Text="Restore all stops the live wallpaper, restores the default taskbar, clears the accent override and restores every window Zooyie changed." FontSize="11" Foreground="{StaticResource ZooyieMutedBrush}" TextWrapping="Wrap" Margin="0,8,0,0" />
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- 5. Mods -->
+            <TabItem Header="Mods">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,18,0,0">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource ZooyieLabel}" Text="ON THIS SHELF — EXPORT" />
+                        <TextBlock FontSize="12" Foreground="{StaticResource ZooyieSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,14"
+                                   Text="These mods run inside Windhawk — Zooyie does not run them itself. Export writes the .wh.cpp file to your Downloads folder." />
+                        <ItemsControl ItemsSource="{Binding Mods}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderBrush="{StaticResource ZooyieHairlineBrush}" BorderThickness="0,0,0,1" Padding="0,10">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel>
+                                                <TextBlock FontSize="14">
+                                                    <Run Text="{Binding Name}" /><Run Text="  " /><Run Text="{Binding Credit}" Foreground="{StaticResource ZooyieMutedBrush}" FontSize="11" />
+                                                </TextBlock>
+                                                <TextBlock Text="{Binding Description}" FontSize="12" Foreground="{StaticResource ZooyieSecondaryBrush}" TextWrapping="Wrap" Margin="0,2,0,0" />
+                                            </StackPanel>
+                                            <Button Grid.Column="1" Content="Export →" Style="{StaticResource ZooyieLinkButton}"
+                                                    Command="{Binding DataContext.ExportModCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                    CommandParameter="{Binding}" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <TextBlock Style="{StaticResource ZooyieLabel}" Text="MORE IN WINDHAWK — INSTALL FROM EXPLORE" Margin="0,26,0,14" />
+                        <TextBlock FontSize="12" Foreground="{StaticResource ZooyieSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,14"
+                                   Text="Zooyie cannot restyle the Start menu, taskbar labels, clock or Explorer itself — those need shell hooks. These mods do it. Open Windhawk → Explore tab → search the name → Install." />
+                        <ItemsControl ItemsSource="{Binding SuggestedMods}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderBrush="{StaticResource ZooyieHairlineBrush}" BorderThickness="0,0,0,1" Padding="0,10">
+                                        <StackPanel>
+                                            <TextBlock FontSize="14">
+                                                <Run Text="{Binding Name}" /><Run Text="  " /><Run Text="{Binding Category}" Foreground="{StaticResource ZooyieMutedBrush}" FontSize="11" />
+                                            </TextBlock>
+                                            <TextBlock Text="{Binding Description}" FontSize="12" Foreground="{StaticResource ZooyieSecondaryBrush}" TextWrapping="Wrap" Margin="0,2,0,0" />
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+        </TabControl>
+
+        <!-- Status bar -->
+        <Border Grid.Row="2" BorderBrush="{StaticResource ZooyieHairlineBrush}" BorderThickness="0,1,0,0" Padding="0,10,0,0" Margin="0,18,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="{Binding StatusMessage}" Foreground="{StaticResource ZooyieMutedBrush}" FontSize="11" VerticalAlignment="Center" TextWrapping="Wrap" />
+                <Button Grid.Column="1" Content="Quit Zooyie" Style="{StaticResource ZooyieMutedLinkButton}" Command="{Binding QuitCommand}" />
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
