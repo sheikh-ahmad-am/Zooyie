@@ -863,7 +863,7 @@ public class MainViewModel : INotifyPropertyChanged
 
     private void BrowseWallpaper()
     {
-        var dialog = new OpenFileDialog
+        var dialog = new Microsoft.Win32.OpenFileDialog
         {
             Title = "Pick a wallpaper for this theme",
             Filter = "Images|*.jpg;*.jpeg;*.png;*.bmp|All files|*.*"
@@ -902,7 +902,7 @@ public class MainViewModel : INotifyPropertyChanged
     /// <summary>E7 — imports a theme JSON file into the themes folder.</summary>
     private void ImportTheme()
     {
-        var dialog = new OpenFileDialog
+        var dialog = new Microsoft.Win32.OpenFileDialog
         {
             Title = "Import a Zooyie theme",
             Filter = "Zooyie theme (*.json)|*.json|All files (*.*)|*.*",
@@ -1121,7 +1121,7 @@ public class MainViewModel : INotifyPropertyChanged
 
     private void AddPlaylistFiles()
     {
-        var dialog = new OpenFileDialog
+        var dialog = new Microsoft.Win32.OpenFileDialog
         {
             Title = "Add files to the playlist",
             Filter = "Video files (*.mp4;*.webm)|*.mp4;*.webm|Animated GIF (*.gif)|*.gif|All files (*.*)|*.*",
