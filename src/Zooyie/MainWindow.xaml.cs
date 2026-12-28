@@ -40,7 +40,7 @@ public partial class MainWindow : Window
 
         _viewModel.RequestChooseLiveWallpaperFile += callback =>
         {
-            var dialog = new OpenFileDialog
+            var dialog = new Microsoft.Win32.OpenFileDialog
             {
                 Title = "Choose a live wallpaper",
                 Filter = "Video files (*.mp4;*.webm)|*.mp4;*.webm|Animated GIF (*.gif)|*.gif|All files (*.*)|*.*",
