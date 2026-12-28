@@ -76,7 +76,7 @@ public static class WindowModifierService
                     return true;
                 }
 
-                _ = GetWindowThreadProcessId(hWnd, out uint pid);
+                GetWindowThreadProcessId(hWnd, out uint pid);
                 if ((nint)pid == (nint)ownPid)
                 {
                     return true;
